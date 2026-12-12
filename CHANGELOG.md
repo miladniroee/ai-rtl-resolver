@@ -2,6 +2,11 @@
 
 All notable changes to AI RTL Resolver will be documented in this file.
 
+## [5.3.2] - 2026-12-12
+
+### Added
+- Google AI Studio (aistudio.google.com) support: prompt inputs and their autocomplete wrappers, chat turns, app routes, and the other AI Studio surfaces. Code blocks, KaTeX, and the Monaco editor stay LTR. Contributed by [@sina-sparkn](https://github.com/sina-sparkn) in #23.
+
 ## [5.3.1] - 2026-12-12
 
 ### Fixed

@@ -5,7 +5,7 @@
 
 # Ai RTL Resolver
 
-A browser extension that fixes text direction for Persian, Arabic, and other RTL languages on ChatGPT, Claude, Deepseek, Gemeni, Qwen, z.ai, Gemini Notebook, Duck.ai, Kimi, Notion AI, Grok, Lumo, and LongCat.
+A browser extension that fixes text direction for Persian, Arabic, and other RTL languages on ChatGPT, Claude, Deepseek, Gemeni, Google AI Studio, Qwen, z.ai, Gemini Notebook, Duck.ai, Kimi, Notion AI, Grok, Lumo, and LongCat.
 
 ![Extension Screenshot](screenshots/promo-marquee.png)
 
@@ -17,6 +17,7 @@ A browser extension that fixes text direction for Persian, Arabic, and other RTL
 | <img src="public/platforms/claude.png" width="20"> Claude | [claude.ai](claude.ai) |
 | <img src="public/platforms/deepseek.png" width="20"> DeepSeek | [chat.deepseek.com](chat.deepseek.com) |
 | <img src="public/platforms/gemini.png" width="20"> Gemini | [gemini.google.com](gemini.google.com) |
+| <img src="public/platforms/googleaistudio.png" width="20"> Google AI Studio | [aistudio.google.com](https://aistudio.google.com) |
 | <img src="public/platforms/perplexity.png" width="20"> Perplexity | [perplexity.ai](perplexity.ai) |
 | <img src="public/platforms/qwen.png" width="20"> Qwen | [chat.qwen.ai](chat.qwen.ai) |
 | <img src="public/platforms/zai.png" width="20"> z.ai | [chat.z.ai](chat.z.ai) |
@@ -92,6 +93,7 @@ Source is written in TypeScript under `src/`. The build emits one self-contained
 
 | Version | Date | Changes |
 |---------|------|---------|
+| v5.3.2 | Dec 2026 | Add Google AI Studio support |
 | v5.3.1 | Dec 2026 | Fix ChatGPT's new renderer: per-block direction, composer, Persian fonts, formula-aware detection |
 | v5.3.0 | Oct 2026 | Add Lumo and LongCat support |
 | v5.2.0 | Oct 2026 | Add Notion AI chat and Grok support |
