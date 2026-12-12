@@ -92,6 +92,7 @@ Source is written in TypeScript under `src/`. The build emits one self-contained
 
 | Version | Date | Changes |
 |---------|------|---------|
+| v5.3.1 | Dec 2026 | Fix ChatGPT's new renderer: per-block direction, composer, Persian fonts, formula-aware detection |
 | v5.3.0 | Oct 2026 | Add Lumo and LongCat support |
 | v5.2.0 | Oct 2026 | Add Notion AI chat and Grok support |
 | v5.1.5 | Sep 2026 | Redesign landing page with live demo, browser-aware install buttons |
