@@ -1,9 +1,3 @@
-interface InjectFontMessage {
-  readonly action: 'injectFont';
-}
-
-const INJECT_FONT_MESSAGE: InjectFontMessage = { action: 'injectFont' };
-
 export interface FontSettings {
   fontFamily: 'Vazirmatn' | 'Lalezar' | 'Parastoo';
   fontSize: number;
@@ -105,7 +99,10 @@ function injectFontStylesheet(settings: FontSettings, scopeSelector?: string): v
   document.head.appendChild(style);
 }
 
-const FONT_TARGETS = '.rtl, [dir="rtl"], .vazir, .user-message-bubble-color';
+// `.user-message-bubble-color` was the classic ChatGPT user bubble class;
+// `[data-user-message-bubble]` is the hook the current client uses.
+const FONT_TARGETS =
+  '.rtl, [dir="rtl"], .vazir, .user-message-bubble-color, [data-user-message-bubble]';
 
 // With a scope, only matching elements inside (or equal to) the scope roots get
 // the font, e.g. just the AI chat on a site that also hosts other content.
@@ -117,7 +114,6 @@ function buildFontTargetSelector(scopeSelector?: string): string {
 }
 
 export async function initFontInjection(scopeSelector?: string): Promise<void> {
-  void chrome.runtime.sendMessage(INJECT_FONT_MESSAGE);
   const settings = await getFontSettings();
   injectFontStylesheet(settings, scopeSelector);
 }
@@ -128,7 +124,6 @@ export async function initFontInjection(scopeSelector?: string): Promise<void> {
  * the page's own family names instead (see sites/grok.ts).
  */
 export async function initFontFaces(): Promise<FontSettings> {
-  void chrome.runtime.sendMessage(INJECT_FONT_MESSAGE);
   const settings = await getFontSettings();
 
   const style = document.createElement('style');

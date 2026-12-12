@@ -7,6 +7,13 @@ const PERSIAN_SCRIPT_REGEX =
 
 const EMOJI_REGEX = /[\p{Emoji}\p{Emoji_Presentation}]/u;
 
+// Arabic-Indic digits (\u0660-\u0669, \u06F0-\u06F9), their separators, Arabic punctuation and the
+// zero-width joiners are not strong RTL characters: "\u06F2. English text" is an LTR
+// heading even though it opens with a Persian digit, and a ZWNJ inside a Persian
+// word must not count as an LTR character against the RTL weight.
+const NEUTRAL_CHAR_REGEX =
+  /[\u060C\u061B\u061F\u0660-\u0669\u066B\u066C\u06F0-\u06F9\u200C\u200D\uFEFF]/;
+
 const IGNORABLE_CHAR_REGEX =
   /[\d\s\u200E\u200F\u200B#@$%^&*()\-+=_{}[\]\\|:;"'<>,.?/~`!\u00AB\u00BB]/;
 
@@ -15,7 +22,7 @@ function isEmojiLike(char: string): boolean {
 }
 
 function isIgnorableChar(char: string): boolean {
-  return IGNORABLE_CHAR_REGEX.test(char);
+  return IGNORABLE_CHAR_REGEX.test(char) || NEUTRAL_CHAR_REGEX.test(char);
 }
 
 function isRtlScriptChar(char: string): boolean {
