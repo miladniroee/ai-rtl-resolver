@@ -2,6 +2,20 @@
 
 All notable changes to AI RTL Resolver will be documented in this file.
 
+## [5.3.1] - 2026-12-12
+
+### Fixed
+- ChatGPT (new `codex-web` renderer): support the current DOM — assistant replies, user bubbles, and the ProseMirror composer — while keeping the classic UI working.
+- ChatGPT: English blocks inside a Persian reply no longer inherit RTL from the site's `dir="auto"` container; direction is applied per paragraph, heading, list, blockquote, and table.
+- ChatGPT: the Persian font applies again (new user-bubble hook plus per-block `dir`), and KaTeX/MathML stay LTR.
+- ChatGPT: the composer updates its direction while typing, and streamed replies are re-detected when tokens edit text nodes in place.
+- Detection: Arabic-Indic digits and Arabic punctuation are no longer treated as strong RTL characters (e.g. `۲. English heading`), and ZWNJ/ZWJ no longer count as LTR.
+- Detection: formulas (MathML/KaTeX) are excluded from paragraph direction detection, so they can't flip a short Persian sentence.
+- Removed a dead `injectFont` runtime message that always errored (there is no background worker).
+
+### Changed
+- ChatGPT: inline list-item paragraphs follow their list's direction, matching the other sites.
+
 ## [5.3.0] - 2026-10-13
 
 ### Added
